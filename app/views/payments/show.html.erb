@@ -1,0 +1,17 @@
+# VIEW PARA MOSTRAR LOS REGISTROS DE LA DB
+
+# Mostrar las propiedades de la variable del controlador payment
+<h1><%=@payment.name%></h1>
+<h3><%=@payment.amount%></h2>
+<h3><%=@payment.description%></h2>
+
+# Mostrar el texto enriquecido
+<div>
+    <%=@payment.content%>
+</div>
+
+<div>
+    # Primero se recibe el texto del enlace y segundo la ruta a tomar
+    # En este caso en la ruta se envía el objeto y el método por aparte con turbo_method. Y el turbo_confirm ejecuta una ventana de confirmación con el texto que se indique
+    <%= link_to "Eliminar registro", @payment, data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro de que deseas eliminar este registro?" } %>
+</div>

@@ -1,0 +1,27 @@
+# Formulario con el método form_with que toma un modelo como parámetro
+# El local: true sirve para evitar que los datos se envíen por ajax
+<%= form_with(model: @payment, local: true) do |form| %>
+    <div>
+        # Añadir un label para el atributo name
+       <%=form.label :name %>
+        # Añadir un text_field para el atributo name
+       <%=form.text_field :name %>
+       # Añadir atributo amount
+       <%=form.label :amount%>
+       <%=form.text_field :amount%>
+       # Añadir atributo description
+       <%=form.label :description%>
+       <%=form.text_field :description%>
+    </div>
+
+    <div>
+        # Añadir el control del action_text
+        <%=form.label :content%>
+        <%=form.rich_text_area :content%>
+    </div>
+
+    <div>
+        # Control que se genera con el submit
+        <%= form.submit %>
+    </div>
+<%end%>
